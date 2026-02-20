@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Pipis Store</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: #111;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 2px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #ff00ff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .catalog-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 50px 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #ff00ff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            filter: grayscale(20%);
+            transition: 0.3s;
+        }
+
+        .card:hover img {
+            filter: grayscale(0%);
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #00ffcc;
+            margin: 15px 0;
+            display: block;
+        }
+
+        .buy-btn {
+            background: #ff00ff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .buy-btn:active {
+            transform: scale(0.9);
+            background: #cc00cc;
+        }
+
+        /* Анимация при нажатии */
+        @keyframes click-shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .bought {
+            animation: click-shake 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav><a href="#">КАТАЛОГ ПИПИСОВ</a></nav>
+</header>
+
+<div class="catalog-container">
+    <div class="card">
+        <img src="photo_2026-02-20_22-32-05.jpg" alt="Pipis 1">
+        <h3>Pipis Original Blue</h3>
+        <span class="price">39¢</span>
+        <button class="buy-btn" onclick="buy(this)">КУПИТЬ</button>
+    </div>
+
+    <div class="card">
+        <img src="photo_2026-02-20_22-32-17.jpg" alt="Pipis 2">
+        <h3>Pipis Exotic Green</h3>
+        <span class="price">43¢</span>
+        <button class="buy-btn" onclick="buy(this)">КУПИТЬ</button>
+    </div>
+</div>
+
+<script>
+    function buy(btn) {
+        btn.classList.add('bought');
+        btn.innerText = 'В КОРЗИНЕ!';
+        setTimeout(() => {
+            btn.classList.remove('bought');
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
